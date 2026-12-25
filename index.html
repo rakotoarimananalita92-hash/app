@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="mg">
+<head>
+<meta charset="utf-8">
+<title>Mpamaky PDF</title>
+<meta name="claude:search" content="A PDF reader in Malagasy. A person opens PDF files from their device, reads them with zoom, search, table of contents and night mode, and comes back to the page where they stopped. A deep red home screen with a shelf of recent books. Also known as a PDF viewer or e-book reader.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#7c1f2d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="vendor/pdfjs/pdf_viewer.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main id="home">
+  <header>
+    <div class="intro">
+      <h1>Mpamaky PDF</h1>
+      <p>Sokafy ny PDF ao amin'ny findainao na solosainao. Tsy alefa any amin'ny Internet ny rakitrao.</p>
+      <label class="primary" for="file">Hisafidy PDF</label>
+      <input id="file" type="file" accept="application/pdf,.pdf">
+    </div>
+    <svg viewBox="0 0 320 220" aria-hidden="true">
+      <ellipse cx="160" cy="200" rx="140" ry="12" fill="#5c1420"/>
+      <path d="M160 58C126 34 76 32 24 44v142c52-12 102-10 136 14z" fill="#fff"/>
+      <path d="M160 58c34-24 84-26 136-14v142c-52-12-102-10-136 14z" fill="#f3dfe0"/>
+      <path d="M160 58c-10-7-22-12-35-16v143c13 3 25 8 35 15z" fill="#e6c9cc"/>
+      <g fill="none" stroke="#7c1f2d" stroke-width="5" stroke-linecap="round" opacity=".55">
+        <path d="M44 74q32-5 62 0M44 96q32-5 62 0M44 118q32-5 62 0M44 140q20-3 38-2"/>
+        <path d="M190 74q42-13 86-6M190 96q42-13 86-6M190 162q30-10 56-8"/>
+      </g>
+      <path d="M190 116q42-13 86-6v24q-44-7-86 6z" fill="#ffc531"/>
+      <path d="M236 34q12-1 24 1v62l-12-11-12 11z" fill="#ffc531"/>
+    </svg>
+  </header>
+  <section>
+    <h2>Novakina farany</h2>
+    <p id="empty">Mbola tsy misy. Hiseho eto ny PDF sokafanao, miaraka amin'ny pejy nijanonanao.</p>
+    <ul id="shelf"></ul>
+  </section>
+</main>
+
+<div id="reader" hidden>
+  <div class="bar" id="topbar">
+    <button id="back" aria-label="Hiverina"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <strong id="title"></strong>
+    <button id="tocBtn" aria-label="Fanoroana" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M8 12h12M8 18h12"/></svg></button>
+    <button id="findBtn" aria-label="Hikaroka" aria-expanded="false"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M16 16l5 5"/></svg></button>
+    <button id="night" aria-label="Fomba alina" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg></button>
+  </div>
+  <form class="bar" id="findbar" hidden>
+    <input id="query" type="search" placeholder="Teny hotadiavina" aria-label="Teny hotadiavina" autocomplete="off">
+    <output id="hits"></output>
+    <button type="button" id="prevHit" aria-label="Teo aloha"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+    <button id="nextHit" aria-label="Manaraka"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+  </form>
+  <div id="stage">
+    <div id="viewerContainer" tabindex="0"><div id="viewer" class="pdfViewer"></div></div>
+    <nav id="toc" aria-label="Fanoroana" hidden></nav>
+  </div>
+  <div class="bar" id="bottombar">
+    <button id="prev" aria-label="Pejy teo aloha"><svg viewBox="0 0 24 24"><path d="M5 15l7-7 7 7"/></svg></button>
+    <label class="page"><input id="page" type="text" inputmode="numeric" aria-label="Laharan'ny pejy" autocomplete="off"> / <span id="pages"></span></label>
+    <button id="next" aria-label="Pejy manaraka"><svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></button>
+    <span class="gap"></span>
+    <button id="out" aria-label="Hampihena"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    <button id="fit" aria-label="Hameno ny sakany"></button>
+    <button id="in" aria-label="Hanalehibe"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+</div>
+
+<dialog id="pwd">
+  <form method="dialog">
+    <h2>Misy tenimiafina ity PDF ity</h2>
+    <p id="pwdMsg"></p>
+    <input id="pwdInput" type="password" aria-label="Tenimiafina" autocomplete="off">
+    <div><button type="button" id="pwdCancel">Hanafoana</button><button class="primary" value="ok">Hanokatra</button></div>
+  </form>
+</dialog>
+<p id="toast" role="status" hidden></p>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
